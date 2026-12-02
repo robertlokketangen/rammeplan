@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <meta name="description" content="Eit praktisk arbeidsverktøy for lærarar og leiarar i kulturskulen.">
+  <title>Rammeplanverkstaden – kulturskulen</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="source-index.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hopp til hovudinnhaldet</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#heim" data-view-link="heim" aria-label="Rammeplanverkstaden, gå til framsida">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span><strong>Rammeplanverkstaden</strong><small>for kulturskulen</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Meny</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Hovudmeny">
+        <a href="#heim" data-view-link="heim" class="nav-link active" aria-current="page">Start</a>
+        <a href="#fem-minutt" data-view-link="fem-minutt" class="nav-link">5 minutt</a>
+        <a href="#planlegg" data-view-link="planlegg" class="nav-link">Planlegg</a>
+        <a href="#verktoy" data-view-link="verktoy" class="nav-link">Verktøy</a>
+        <a href="#oppslagsverk" data-view-link="oppslagsverk" class="nav-link">Oppslagsverk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="view-heim" class="view active" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">Frå rammeplan til undervisningskvardag</p>
+          <h1 id="home-title">Kva treng du hjelp med i dag?</h1>
+          <p class="hero-copy">Finn relevant rettleiing, planlegg eit opplegg eller reflekter over praksisen din – på ein stad.</p>
+          <form id="global-search" class="search-form" role="search">
+            <label class="sr-only" for="search-input">Søk i rammeplanen og verktøya</label>
+            <input id="search-input" type="search" placeholder="Søk til dømes «elevmedverknad» eller «konsert»" autocomplete="off">
+            <button type="submit" class="button button-primary">Søk</button>
+            <span class="search-hint">Søket oppdaterer seg medan du skriv</span>
+          </form>
+          <div class="search-live" id="home-search-results" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="page-wrap">
+        <div class="notice notice-caution" role="note">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <div><strong>Kjeldeindeks: Rammeplan for kulturskolen 2025</strong>
+            <p>Heile den tekstbaserte delen av PDF-en er søkbar med sidetilvising. Forklaringane og døma er redaksjonell støtte, ikkje sitat frå planen.</p>
+          </div>
+          <a class="text-button" href="./2025%20Rammeplan%20for%20kulturskolen%20nynorsk%206.5.cleaned.pdf" target="_blank" rel="noopener noreferrer">Opne PDF</a>
+        </div>
+
+        <section class="section-block" aria-labelledby="shortcuts-title">
+          <div class="section-heading"><div><p class="eyebrow">Snarvegar</p><h2 id="shortcuts-title">Start med ei arbeidsoppgåve</h2></div></div>
+          <div class="shortcut-grid">
+            <a class="shortcut-card" href="#planlegg" data-view-link="planlegg"><span class="shortcut-icon" aria-hidden="true">↗</span><strong>Planlegg undervisning</strong><span>Bygg eit opplegg rundt fag, elevgruppe og tema.</span></a>
+            <a class="shortcut-card" href="#verktoy" data-view-link="verktoy"><span class="shortcut-icon" aria-hidden="true">✓</span><strong>Sjekk eit opplegg</strong><span>Få ei rask, konstruktiv eigenvurdering.</span></a>
+            <a class="shortcut-card" href="#verktoy" data-view-link="verktoy" data-scroll="refleksjon"><span class="shortcut-icon" aria-hidden="true">?</span><strong>Reflekter over praksis</strong><span>Trekk eit refleksjonskort for neste steg.</span></a>
+            <a class="shortcut-card" href="#oppslagsverk" data-view-link="oppslagsverk"><span class="shortcut-icon" aria-hidden="true">⌕</span><strong>Slå opp eit tema</strong><span>Søk, filtrer og gå til relevant innhald.</span></a>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="topics-title">
+          <div class="section-heading"><div><p class="eyebrow">Rask inngang</p><h2 id="topics-title">Sentrale tema</h2></div><a href="#oppslagsverk" data-view-link="oppslagsverk" class="inline-link">Sjå alle tema <span aria-hidden="true">→</span></a></div>
+          <div id="home-topic-grid" class="topic-grid"></div>
+        </section>
+
+        <section class="section-block five-teaser">
+          <div><p class="eyebrow">Orienter deg raskt</p><h2>Rammeplanen på 5 minutt</h2><p>Ei kort innføring i oppdraget, verdiane og praksisen planen peikar mot.</p></div>
+          <a href="#fem-minutt" data-view-link="fem-minutt" class="button button-secondary">Gå til oversikta <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-fem-minutt" class="view page-wrap" aria-labelledby="five-title" hidden>
+      <div class="page-title"><p class="eyebrow">Orientering</p><h1 id="five-title">Rammeplanen på 5 minutt</h1><p>Ei kort, praksisnær inngang. Bruk oppslagsverket for å finne kjeldegrunnlag og lokale tolkingar.</p></div>
+      <div class="notice notice-caution compact-notice"><strong>Merk:</strong> Dette er ei redaksjonell innføring basert på Rammeplanen 2025, ikkje ei ordrett oppsummering. Opne kjeldeavsnitta i oppslagsverket for kontekst.</div>
+      <div id="five-minute-grid" class="five-grid"></div>
+    </section>
+
+    <section id="view-planlegg" class="view page-wrap" aria-labelledby="planner-title" hidden>
+      <div class="page-title"><p class="eyebrow">Planleggingsassistent</p><h1 id="planner-title">Planlegg undervisning</h1><p>Start med elevane og aktiviteten. Assistenten koplar vala dine til relevante tema i arbeidsindeksen.</p></div>
+      <form id="planner-form" class="panel planner-form">
+        <div class="form-grid">
+          <div class="field"><label for="field-area">Fagområde</label><select id="field-area"><option value="">Vel fagområde</option><option>Musikk</option><option>Dans</option><option>Teater</option><option>Visuell kunst</option><option>Skapande skriving</option><option>Tverrfagleg</option><option>Anna</option></select></div>
+          <div class="field"><label for="field-age">Alder / nivå</label><select id="field-age"><option value="">Vel alder eller nivå</option><option>Førskulealder</option><option>6–9 år</option><option>10–12 år</option><option>13–16 år</option><option>17 år og eldre</option><option>Blanda alder</option></select></div>
+          <div class="field"><label for="field-format">Organisering</label><select id="field-format"><option value="">Vel organisering</option><option>Individuell undervisning</option><option>Gruppe</option><option>Ensemble / prosjekt</option><option>Open aktivitet</option></select></div>
+          <div class="field"><label for="field-theme">Tema eller mål</label><input id="field-theme" type="text" placeholder="Til dømes konsert, improvisasjon, utstilling"></div>
+        </div>
+        <button class="button button-primary" type="submit">Finn relevante perspektiv</button>
+      </form>
+      <div id="planner-results" class="results-area" aria-live="polite"><p class="empty-state">Vel eit tema eller fyll inn eitt eller fleire felt for å få forslag.</p></div>
+    </section>
+
+    <section id="view-verktoy" class="view page-wrap" aria-labelledby="tools-title" hidden>
+      <div class="page-title"><p class="eyebrow">Praksis og refleksjon</p><h1 id="tools-title">Verktøy for undervisninga</h1><p>Bruk sjekklista før eller etter eit opplegg, og ta med eitt refleksjonsspørsmål inn i kollegiet.</p></div>
+      <div class="tool-layout">
+        <section class="panel" aria-labelledby="check-title">
+          <p class="eyebrow">Eigenvurdering</p><h2 id="check-title">Undervisningssjekk</h2>
+          <p class="muted">Kryss av det som er relevant. Dette er støtte til refleksjon – ikkje ei vurdering av læraren.</p>
+          <form id="checklist-form"><div id="checklist-items" class="checklist"></div><button class="button button-primary" type="submit">Oppsummer opplegget</button></form>
+          <div id="checklist-results" class="check-results" aria-live="polite"></div>
+        </section>
+        <section id="refleksjon" class="panel reflection-panel" aria-labelledby="reflection-title">
+          <p class="eyebrow">Eitt spørsmål om gongen</p><h2 id="reflection-title">Refleksjonskort</h2>
+          <div class="field"><label for="reflection-topic">Vel tema</label><select id="reflection-topic"><option value="">Alle tema</option></select></div>
+          <article id="reflection-card" class="reflection-card" aria-live="polite"></article>
+          <button id="next-reflection" class="button button-secondary" type="button">Nytt refleksjonskort <span aria-hidden="true">↻</span></button>
+        </section>
+      </div>
+      <section class="section-block" aria-labelledby="quality-title">
+        <div class="section-heading"><div><p class="eyebrow">Kvalitetsarbeid</p><h2 id="quality-title">Kvalitetskompass</h2><p class="muted">Vel eit område for å sjå indikatorar og refleksjonsspørsmål.</p></div></div>
+        <div class="quality-layout">
+          <div class="compass" role="group" aria-label="Vel kvalitetsområde">
+            <button type="button" class="compass-point" data-quality="struktur" aria-pressed="false"><span>01</span><strong>Struktur-<br>kvalitet</strong></button>
+            <button type="button" class="compass-point" data-quality="prosess" aria-pressed="false"><span>02</span><strong>Prosess-<br>kvalitet</strong></button>
+            <button type="button" class="compass-point" data-quality="resultat" aria-pressed="false"><span>03</span><strong>Resultat-<br>kvalitet</strong></button>
+          </div>
+          <div id="quality-detail" class="panel quality-detail" aria-live="polite"><p class="empty-state">Vel eit område i kompasset.</p></div>
+        </div>
+      </section>
+      <section class="section-block" aria-labelledby="partners-title">
+        <div class="section-heading"><div><p class="eyebrow">Lokalt ressurssenter</p><h2 id="partners-title">Samarbeidskart</h2><p class="muted">Vel ein samarbeidspartnar for å få fram relevante spørsmål og moglegheiter.</p></div></div>
+        <div class="partner-layout"><div id="partner-map" class="partner-map" role="group" aria-label="Vel samarbeidspartnar"></div><div id="partner-detail" class="panel partner-detail" aria-live="polite"><p class="empty-state">Vel ein aktør i kartet.</p></div></div>
+      </section>
+    </section>
+
+    <section id="view-oppslagsverk" class="view page-wrap" aria-labelledby="reference-title" hidden>
+      <div class="page-title"><p class="eyebrow">Oppslagsverk</p><h1 id="reference-title">Finn det du treng</h1><p>Søk på arbeidsoppgåve, omgrep eller tema. Treff blir sorterte etter relevans.</p></div>
+      <div class="search-panel">
+        <form id="reference-search" class="search-form reference-search" role="search"><label class="sr-only" for="reference-search-input">Søk i oppslagsverket</label><input id="reference-search-input" type="search" placeholder="Søk i innhald og importert kjeldetekst" autocomplete="off"><button type="submit" class="button button-primary">Søk</button></form>
+        <div class="filter-wrap"><div class="filter-heading"><h2>Filtrer etter tema</h2><button id="clear-filters" type="button" class="text-button">Nullstill filter</button></div><div id="filter-chips" class="filter-chips"></div></div>
+      </div>
+      <div class="results-toolbar"><p id="result-count" aria-live="polite"></p><label for="sort-results">Sorter <select id="sort-results"><option value="relevance">Mest relevant</option><option value="az">Tittel A–Å</option></select></label></div>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+      <section class="section-block source-import" aria-labelledby="import-title">
+        <div class="section-heading"><div><p class="eyebrow">Utvid kjeldeindeksen</p><h2 id="import-title">Importer meir rammeplanmateriale</h2><p class="muted">Rammeplanen 2025 som ligg i arbeidsmappa, er allereie indeksert. Legg til UTF-8-tekst eller strukturerte JSON-avsnitt ved behov.</p></div></div>
+        <div class="panel import-panel">
+          <label class="button button-secondary upload-button" for="source-file">Vel TXT- eller JSON-fil</label>
+          <input id="source-file" class="sr-only" type="file" accept=".txt,.json,text/plain,application/json">
+          <span id="import-status" class="import-status" role="status">Rammeplanen 2025 er indeksert. Ingen ekstra dokument er importert.</span>
+          <p class="small muted">JSON kan vere ei liste med avsnitt: <code>[{"title":"Elevmedverknad","text":"…","tags":["medverknad"],"url":"#…"}]</code>. Tekstfiler blir delte inn etter overskriftslinjer; kontroller og temamerk innhaldet etter import.</p>
+          <button id="clear-import" class="text-button" type="button">Fjern importert innhald</button>
+        </div>
+      </section>
+      <section class="section-block" aria-labelledby="accordion-title"><div class="section-heading"><div><p class="eyebrow">Praksisnær lesing</p><h2 id="accordion-title">Kva betyr dette for meg som lærar?</h2><p class="muted">Korte forklaringar med praksisdøme. Kjeldeavsnitt frå planen er merkte og kan opnast på rett PDF-side.</p></div></div><div id="topic-accordions" class="accordion-list"></div></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-wrap footer-inner"><p><strong>Rammeplanverkstaden</strong><br>Ei arbeidsflate for lærarar og leiarar i kulturskulen.</p><p class="footer-note">Lokale val og pedagogisk skjønn står sentralt. Bruk alltid gjeldande rammeplan som kjelde.</p></div>
+  </footer>
+</body>
+</html>
